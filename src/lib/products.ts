@@ -1,6 +1,6 @@
 import { Product } from "./types";
 
-export const products: Product[] = [
+export const fallbackProducts: Product[] = [
   {
     id: "marigold-mountain-soap",
     name: "Marigold Mountain Soap",
@@ -16,8 +16,7 @@ export const products: Product[] = [
     ],
     ingredients: "Marigold, nourishing oils, botanical extracts",
     ritual: "Use morning and evening. Let the lather sit briefly before rinsing.",
-    image:
-      "https://images.unsplash.com/photo-1607006402298-270740640040?w=800&q=80",
+    image: "/products/_MG_0027.jpg",
     isFeatured: true,
   },
   {
@@ -35,8 +34,7 @@ export const products: Product[] = [
     ],
     ingredients: "Rose clay, natural oils",
     ritual: "Use once daily for a deeper cleanse.",
-    image:
-      "https://images.unsplash.com/photo-1600428877878-1a0fd85beda8?w=800&q=80",
+    image: "/products/1774015513407.png",
     isFeatured: false,
   },
   {
@@ -54,8 +52,7 @@ export const products: Product[] = [
     ],
     ingredients: "Coffee grounds, nourishing oils",
     ritual: "Use 2–3 times a week. Massage gently before rinsing.",
-    image:
-      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
+    image: "/products/1775110644665.png",
     isFeatured: false,
   },
   {
@@ -69,8 +66,7 @@ export const products: Product[] = [
     benefits: ["Removes excess oil", "Clears pores", "Refreshes skin"],
     ingredients: "Activated charcoal, natural oils",
     ritual: "Use when skin feels heavy or oily.",
-    image:
-      "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&q=80",
+    image: "/products/1775150884889~2.png",
     isFeatured: false,
   },
   {
@@ -88,8 +84,7 @@ export const products: Product[] = [
     ],
     ingredients: "Peach extract, seabuckthorn",
     ritual: "Apply after cleansing. Use daily.",
-    image:
-      "https://images.unsplash.com/photo-1570194065650-d99fb4a38691?w=800&q=80",
+    image: "/products/1775110660574.png",
     isFeatured: false,
   },
   {
@@ -107,8 +102,7 @@ export const products: Product[] = [
     ],
     ingredients: "White lotus extract, botanical oils",
     ritual: "Use at night for deeper nourishment.",
-    image:
-      "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=800&q=80",
+    image: "/products/1775109109391~2.png",
     isFeatured: false,
   },
   {
@@ -122,26 +116,61 @@ export const products: Product[] = [
     benefits: ["Prevents dryness", "Softens lips", "Locks in moisture"],
     ingredients: "Peach, cocoa butter",
     ritual: "Apply throughout the day as needed.",
-    image:
-      "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+    image: "/products/1775109162480~2.png",
     isFeatured: false,
   },
 ];
 
-export function getProductById(id: string): Product | undefined {
+export async function getProducts(): Promise<Product[]> {
+  try {
+    const apiKey = process.env.CHITI_API_KEY;
+    const apiBase = process.env.NEXT_PUBLIC_API_BASE || "https://chiti-console.vercel.app/api";
+
+    if (!apiKey) {
+      return fallbackProducts;
+    }
+
+    const response = await fetch(`${apiBase}/products`, {
+      headers: {
+        "x-api-key": apiKey,
+      },
+      next: { revalidate: 60 } // Cache for 60 seconds
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch products: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Products Fetch Error:", error);
+    return fallbackProducts;
+  }
+}
+
+export async function getProductById(id: string): Promise<Product | undefined> {
+  const products = await getProducts();
   return products.find((p) => p.id === id);
 }
 
-export function getFeaturedProduct(): Product | undefined {
+export async function getFeaturedProduct(): Promise<Product | undefined> {
+  const products = await getProducts();
   return products.find((p) => p.isFeatured);
 }
 
-export function getProductsByCategory(category: string): Product[] {
+export async function getProductsByCategory(category: string): Promise<Product[]> {
+  const products = await getProducts();
   if (category === "All") return products;
   return products.filter((p) => p.category === category);
 }
 
-export function getCategories(): string[] {
+export async function getCategories(): Promise<string[]> {
+  const products = await getProducts();
   const categories = [...new Set(products.map((p) => p.category))];
   return ["All", ...categories];
 }
+
+// Keep export for static products if components still blindly import it directly, 
+// though we will migrate them to the async functions.
+export const products = fallbackProducts;

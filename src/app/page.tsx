@@ -5,14 +5,15 @@ import Button from "@/components/Button";
 import ProductGrid from "@/components/ProductGrid";
 import CTASection from "@/components/CTASection";
 import {
-  products,
+  getProducts,
   getFeaturedProduct,
 } from "@/lib/products";
 import { generateWhatsAppLink } from "@/lib/whatsapp";
 import { heroImages } from "@/lib/images";
 
-export default function HomePage() {
-  const featured = getFeaturedProduct();
+export default async function HomePage() {
+  const featured = await getFeaturedProduct();
+  const allProducts = await getProducts();
   const whatsappLink = featured
     ? generateWhatsAppLink(featured.name, featured.price)
     : "#";
@@ -461,7 +462,7 @@ export default function HomePage() {
               Eight products. Designed to work together as a ritual.
             </p>
           </div>
-          <ProductGrid products={products} />
+          <ProductGrid products={allProducts} />
         </Container>
       </section>
 

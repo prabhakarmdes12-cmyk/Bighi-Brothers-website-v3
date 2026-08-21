@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import AddToCartButton from "@/components/AddToCartButton";
 import ProductGrid from "@/components/ProductGrid";
-import { getProductById, products } from "@/lib/products";
+import { getProductById, getProducts } from "@/lib/products";
 import { generateWhatsAppLink } from "@/lib/whatsapp";
 
 interface ProductPageProps {
@@ -13,14 +13,15 @@ interface ProductPageProps {
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const product = getProductById(id);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();
   }
 
+  const allProducts = await getProducts();
   const whatsappLink = generateWhatsAppLink(product.name, product.price);
-  const relatedProducts = products
+  const relatedProducts = allProducts
     .filter((p) => p.id !== product.id && p.category === product.category)
     .slice(0, 4);
 

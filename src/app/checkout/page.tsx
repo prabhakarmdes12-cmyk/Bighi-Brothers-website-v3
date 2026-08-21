@@ -19,7 +19,32 @@ export default function CheckoutPage() {
 
   const cartSubtotal = subtotal();
 
-  const handleWhatsAppOrder = () => {
+  const handleWhatsAppOrder = async () => {
+    try {
+      // 1. Submit order to Chiti Console
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          customerName: formData.name,
+          phone: formData.phone,
+          address: `${formData.address}, ${formData.city} - ${formData.pincode}`,
+          totalAmount: cartSubtotal,
+          source: 'WhatsApp Web',
+          items: items.map(item => ({
+            productId: item.product.id,
+            quantity: item.quantity,
+            price: item.product.price
+          }))
+        })
+      });
+    } catch (error) {
+      console.error("Failed to sync order with Chiti Console:", error);
+    }
+
+    // 2. Format WhatsApp message
     const orderDetails = items
       .map(
         (item) =>
