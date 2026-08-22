@@ -16,7 +16,7 @@ export const fallbackProducts: Product[] = [
     ],
     ingredients: "Marigold, nourishing oils, botanical extracts",
     ritual: "Use morning and evening. Let the lather sit briefly before rinsing.",
-    image: "/products/_MG_0027.jpg",
+    image: "/products/1775109109391~2.png",
     isFeatured: true,
   },
   {
@@ -52,7 +52,7 @@ export const fallbackProducts: Product[] = [
     ],
     ingredients: "Coffee grounds, nourishing oils",
     ritual: "Use 2–3 times a week. Massage gently before rinsing.",
-    image: "/products/1775110644665.png",
+    image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
     isFeatured: false,
   },
   {
@@ -66,7 +66,7 @@ export const fallbackProducts: Product[] = [
     benefits: ["Removes excess oil", "Clears pores", "Refreshes skin"],
     ingredients: "Activated charcoal, natural oils",
     ritual: "Use when skin feels heavy or oily.",
-    image: "/products/1775150884889~2.png",
+    image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&q=80",
     isFeatured: false,
   },
   {
@@ -102,7 +102,7 @@ export const fallbackProducts: Product[] = [
     ],
     ingredients: "White lotus extract, botanical oils",
     ritual: "Use at night for deeper nourishment.",
-    image: "/products/1775109109391~2.png",
+    image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=800&q=80",
     isFeatured: false,
   },
   {
@@ -116,7 +116,7 @@ export const fallbackProducts: Product[] = [
     benefits: ["Prevents dryness", "Softens lips", "Locks in moisture"],
     ingredients: "Peach, cocoa butter",
     ritual: "Apply throughout the day as needed.",
-    image: "/products/1775109162480~2.png",
+    image: "/products/1775110644665.png",
     isFeatured: false,
   },
 ];
