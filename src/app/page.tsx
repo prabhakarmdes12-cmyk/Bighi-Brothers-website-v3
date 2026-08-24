@@ -432,7 +432,7 @@ export default async function HomePage() {
               <div className="order-1 md:order-2">
                 <div className="relative group">
                   <div className="absolute inset-8 md:inset-10 border border-primary/20 -z-10 translate-x-4 translate-y-4" />
-                  <div className="aspect-square bg-surface-container-lowest shadow-2xl overflow-hidden p-8 md:p-12">
+                  <div className="relative aspect-square bg-surface-container-lowest shadow-2xl overflow-hidden p-8 md:p-12">
                     <Image
                       src={featured.image}
                       alt={featured.name}
